@@ -50,3 +50,30 @@ test('contact inbox rejects unauthenticated readers and is never cacheable', asy
   assert.equal(response.status, 401);
   assert.equal(response.headers.get('Cache-Control'), 'private, no-store');
 });
+
+test('booking details reach the private inbox and notification for JSON and native forms', async () => {
+  for (const native of [false, true]) {
+    let notified;
+    const { saved, handler } = setup({ notify: async record => { notified = record; } });
+    const data = { ...body, topic: 'Trip booking inquiry', travel_dates: 'July 2027, 10 days', travelers: '4', budget: 'USD 4,000 total', source: 'facebook' };
+    const req = native ? new Request('https://example.com/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data) }) : request(data);
+    assert.equal((await handler(req)).status, native ? 303 : 200);
+    const record = [...saved.values()][0];
+    assert.match(record.message, /Travel dates: July 2027, 10 days\nTravelers: 4\nBudget: USD 4,000 total/);
+    assert.equal(record.source, 'facebook');
+    assert.equal(notified.message, record.message);
+  }
+});
+test('invalid trip details cannot reach storage', async () => {
+  const { saved, handler } = setup();
+  for (const details of [{ travelers: '0' }, { travelers: '101' }, { travelers: '1.5' }, { travel_dates: 'x'.repeat(121) }, { budget: 'USD\n100' }]) {
+    assert.equal((await handler(request({ ...body, ...details }))).status, 400);
+  }
+  assert.equal(saved.size, 0);
+});
+test('changing trip details on a previously saved reference does not silently lose the change', async () => {
+  const { handler } = setup();
+  const data = { ...body, travelers: '2', submission_id: '8000000000000-12345678-1234-1234-1234-123456789abc' };
+  assert.equal((await handler(request(data))).status, 200);
+  assert.equal((await handler(request({ ...data, travelers: '4' }))).status, 409);
+});
