@@ -21,9 +21,9 @@ async function publish(file) {
   // Avoid adding indexable canonicals to personal/admin utility pages.
   if (file.endsWith('.html') && !/^(admin-|my-trips|submit-update)/.test(file)) {
     const html = await readFile(source, 'utf8');
-    if (!/<link\\s+[^>]*rel=["']canonical["']/i.test(html)) {
+    if (!/<link\s+[^>]*rel=["']canonical["']/i.test(html)) {
       const url = file === 'index.html' ? 'https://www.srilankatravelers.com/' : 'https://www.srilankatravelers.com/' + file;
-      await writeFile(path.join(output,file), html.replace(/<\/head>/i, '  <link rel="canonical" href="' + url + '">\\n</head>'));
+      await writeFile(path.join(output,file), html.replace(/<\/head>/i, '  <link rel="canonical" href="' + url + '">\n</head>'));
     }
   }
   if (!/\.(html|css|js)$/.test(file)) return;
