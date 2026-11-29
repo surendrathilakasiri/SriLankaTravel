@@ -300,3 +300,44 @@ html { scroll-padding-top:100px; }
  .footer-base { align-items:flex-start; flex-direction:column; gap:8px; }
  .footer-disclaimer { line-height:1.7; }
 }
+
+/* Persistent contact access, usable without JavaScript or third-party widgets. */
+body.has-contact-dock { padding-bottom:calc(100px + env(safe-area-inset-bottom,0px)); }
+.contact-dock { position:fixed; left:0; right:0; bottom:0; z-index:1200; padding:14px 28px calc(14px + env(safe-area-inset-bottom,0px)); border-top:1px solid #c8ded9; background:#fffffff5; backdrop-filter:blur(18px); box-shadow:0 -8px 32px #103e4812; }
+.contact-dock-inner { display:flex; align-items:center; justify-content:space-between; gap:24px; max-width:1216px; margin:auto; }
+.contact-dock-intro { display:flex; align-items:center; gap:12px; min-width:0; color:#173e48; }
+.contact-dock-intro strong { display:block; font-size:1rem; line-height:1.4; }
+.contact-dock-intro div > span { display:block; color:#526970; font-size:.875rem; margin-top:3px; line-height:1.4; }
+.contact-dock-mark { display:grid; place-items:center; width:44px; height:44px; flex-shrink:0; border-radius:14px; background:#e3f4ec; color:#087f79; }
+.contact-dock svg { width:24px; height:24px; flex-shrink:0; }
+.contact-dock-actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; flex-shrink:0; }
+.contact-dock-link { display:flex; align-items:center; justify-content:center; gap:10px; min-height:58px; padding:10px 20px; border-radius:14px; border:1px solid transparent; text-decoration:none; transition:background .2s ease,box-shadow .2s ease; }
+.contact-dock-link strong { display:block; font-size:.9375rem; line-height:1.35; font-weight:700; }
+.contact-dock-link small { display:block; font-size:.75rem; line-height:1.4; margin-top:3px; }
+.contact-dock-whatsapp { background:#087c52; color:#fff; }
+.contact-dock-whatsapp:hover { background:#05633f; box-shadow:0 3px 12px #087c5226; }
+.contact-dock-phone { background:#f0f6f5; color:#173e48; border-color:#d1e2de; }
+.contact-dock-phone:hover { background:#e0f0e9; }
+.contact-dock-message { background:#103e48; color:#fff; }
+.contact-dock-message:hover { background:#075e64; }
+.has-contact-dock .back-to-top { bottom:calc(118px + env(safe-area-inset-bottom,0px)); }
+.has-contact-dock .site-notice { bottom:calc(118px + env(safe-area-inset-bottom,0px)); }
+@media(max-width:1050px) {
+ .contact-dock { padding-left:20px; padding-right:20px; }
+ .contact-dock-intro div > span { display:none; }.contact-dock-intro strong { max-width:180px; }
+ .contact-dock-mark { display:none; }.contact-dock-link { padding:10px 14px; }
+}
+@media(max-width:760px) {
+ body.has-contact-dock { padding-bottom:calc(94px + env(safe-area-inset-bottom,0px)); }
+ .contact-dock { padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px)); }
+ .contact-dock-intro { display:none; }.contact-dock-inner { display:block; }
+ .contact-dock-actions { gap:8px; }.contact-dock-link { min-height:66px; flex-direction:column; gap:4px; padding:8px 4px; border-radius:12px; }
+ .contact-dock-link strong { font-size:.875rem; }.contact-dock-link small { display:none; }
+ .contact-dock svg { width:22px; height:22px; }
+ .has-contact-dock .back-to-top { bottom:calc(104px + env(safe-area-inset-bottom,0px)); }
+ .has-contact-dock .site-notice { bottom:calc(104px + env(safe-area-inset-bottom,0px)); }
+}
+@media print {
+ .contact-dock,.has-contact-dock .back-to-top { display:none; }
+ body.has-contact-dock { padding-bottom:0; }
+}

@@ -149,14 +149,14 @@
     '.section-header, .dest-card, .card, .food-card, .info-block, .table-wrap, .cta-banner, .form-card, .contact-panel, .extra-card, .feature, .card-pro, .editorial-card, .route-card, .guide-aside'
   );
 
-  const stickyCta = document.querySelector(".mobile-sticky-cta");
-  if (stickyCta) {
-    stickyCta.addEventListener("click", function () {
-      window.trackEvent("mobile_sticky_cta_click", {
+  document.querySelectorAll('[data-contact-channel]').forEach(link => {
+    link.addEventListener('click', () => {
+      window.trackEvent('contact_bar_click', {
+        channel: link.dataset.contactChannel,
         location: window.location.pathname
       });
     });
-  }
+  });
 
   // Animate visible content once; never hide content while waiting for an observer.
   if (!reducedMotion.matches && 'IntersectionObserver' in window) {
