@@ -10,7 +10,7 @@ await mkdir(output, { recursive: true });
 const copied = new Set();
 async function publish(file) {
   if (copied.has(file)) return;
-  const allowed = pages.includes(file) || /^(assets|images)\/[\w./ -]+\.(css|js|jpe?g|png|webp|avif|svg|gif|woff2?)$/i.test(file);
+  const allowed = pages.includes(file) || file === 'favicon.ico' || /^(assets|images)\/[\w./ -]+\.(css|js|jpe?g|png|webp|avif|svg|gif|woff2?)$/i.test(file);
   if (!allowed || file.split('/').includes('..')) throw new Error(`Unapproved public file: ${file}`);
   const source = path.join(root, file);
   if (!(await realpath(source)).startsWith(root + path.sep)) throw new Error(`External file: ${file}`);
@@ -23,4 +23,5 @@ async function publish(file) {
   for (const ref of refs) await publish(ref);
 }
 for (const page of pages) await publish(page);
+await publish('favicon.ico');
 console.log(`Published ${copied.size} approved website files to dist; no PDFs, source APIs, tests, or credentials.`);
