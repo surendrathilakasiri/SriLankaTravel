@@ -1,0 +1,25 @@
+/* Food and culture use the same quiet introduction as destination browsing. */
+.guide-page { background:#fff; color:#173e48; }
+.guide-page .page-content { max-width:1280px; padding:32px 32px 24px; }
+.guide-breadcrumb { display:flex; align-items:center; gap:10px; font-size:.875rem; color:#526970; margin-bottom:22px; }
+.guide-breadcrumb a { color:#08716c; padding-block:5px; text-underline-offset:4px; }
+.guide-page-intro { padding-bottom:32px; margin-bottom:32px; border-bottom:1px solid #d4e3df; }
+.guide-page-intro h1 { font:600 clamp(2rem,4vw,3rem)/1.15 var(--font-body); letter-spacing:-.04em; color:#173e48; margin:0 0 16px; }
+.guide-page-intro > p { max-width:740px; font-size:1.0625rem; line-height:1.7; margin:0; color:#526970; }
+.guide-page .page-content > section { padding:0 0 48px; }
+.guide-page .section-header { text-align:left; margin-bottom:24px; }
+.guide-page .section-label { color:#08716c; font-size:.75rem; letter-spacing:.1em; }
+.guide-page .section-title { font:600 clamp(1.6rem,2.5vw,2rem)/1.2 var(--font-body); letter-spacing:-.025em; color:#173e48; }
+.guide-page .card-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; }
+.guide-page .card,.guide-page .food-card { border:1px solid #dce9e4; border-radius:16px; box-shadow:none; min-width:0; }
+.guide-page .card-title,.guide-page .food-card-title { font-family:var(--font-body); font-weight:600; color:#173e48; }
+.guide-page .card-text,.guide-page .food-card-body p { font-size:1rem; line-height:1.75; color:#526970; }
+.guide-page .card-image { display:block; aspect-ratio:16/10; }
+.guide-page .booking-invitation { background:#edf6f2; border:0; margin-top:0; }
+.guide-page .booking-invitation .primary-link { background:#087f79; border-radius:999px; }
+@media(max-width:900px) { .guide-page .card-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:650px) {
+ .guide-page .page-content { padding:22px 20px; }.guide-breadcrumb { margin-bottom:16px; }
+ .guide-page-intro { padding-bottom:24px; margin-bottom:26px; }.guide-page-intro > p { font-size:1rem; }
+ .guide-page .page-content > section { padding-bottom:32px; }.guide-page .card-grid { grid-template-columns:1fr; gap:24px; }
+}

@@ -20,7 +20,7 @@
   document.addEventListener('click', event => {
     if (navigation?.classList.contains('open') && !header?.contains(event.target)) closeMenu();
   });
-  window.addEventListener('resize', () => { if (window.innerWidth > 900) closeMenu(); }, { passive: true });
+  window.addEventListener('resize', () => { if (window.innerWidth > 1100) closeMenu(); }, { passive: true });
   window.trackEvent = function (eventName, params) {
     if (typeof window.gtag === "function") {
       window.gtag("event", eventName, params || {});
