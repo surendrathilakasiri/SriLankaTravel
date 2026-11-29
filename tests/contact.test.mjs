@@ -36,7 +36,10 @@ test('native form redirects only after storage and remains on the same domain', 
   const { saved, handler } = setup();
   const response = await handler(new Request('https://example.com/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(body) }));
   assert.equal(response.status, 303);
-  assert.equal(response.headers.get('location'), '/contact.html?sent=1');
+  const redirect = new URL(response.headers.get('location'), 'https://example.com');
+  assert.equal(redirect.pathname, '/contact.html');
+  assert.equal(redirect.searchParams.get('sent'), '1');
+  assert.equal(redirect.searchParams.get('ref'), [...saved.values()][0].id);
   assert.equal(saved.size, 1);
 });
 test('validation and cross-origin requests cannot write private storage', async () => {
@@ -76,4 +79,29 @@ test('changing trip details on a previously saved reference does not silently lo
   const data = { ...body, travelers: '2', submission_id: '8000000000000-12345678-1234-1234-1234-123456789abc' };
   assert.equal((await handler(request(data))).status, 200);
   assert.equal((await handler(request({ ...data, travelers: '4' }))).status, 409);
+});
+
+
+test('full quote itinerary is saved and notified with the same receipt reference', async () => {
+  for (const native of [false, true]) {
+    let notification;
+    const { saved, handler } = setup({ notify: async record => { notification = record; } });
+    const data = { ...body, topic: 'Personalized trip quote', travelers: '4', itinerary: 'Day 1 — Sigiriya\nVisit the gardens\nDay 2 — Ella\nScenic train', source: 'home-itinerary' };
+    const req = native ? new Request('https://example.com/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data) }) : request(data);
+    const response = await handler(req);
+    assert.equal(response.status, native ? 303 : 200);
+    const record = [...saved.values()][0];
+    assert.ok(record.message.includes('Attached itinerary (planning draft)\n' + data.itinerary));
+    assert.equal(notification.message, record.message);
+    const reference = native ? new URL(response.headers.get('location'), 'https://example.com').searchParams.get('ref') : (await response.json()).id;
+    assert.equal(reference, record.id);
+  }
+});
+test('oversized itinerary is rejected and changes cannot reuse a saved reference', async () => {
+  const { saved, handler } = setup();
+  assert.equal((await handler(request({ ...body, itinerary: 'x'.repeat(16001) }))).status, 400);
+  assert.equal(saved.size, 0);
+  const data = { ...body, itinerary: 'Day 1: Sigiriya', submission_id: '8000000000000-12345678-1234-1234-1234-123456789abc' };
+  assert.equal((await handler(request(data))).status, 200);
+  assert.equal((await handler(request({ ...data, itinerary: 'Day 1: Galle' }))).status, 409);
 });
