@@ -38,7 +38,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .footer-note { max-width:720px; margin:12px auto; font-size:.88rem; color:#c6d8ce; }
 .eyebrow { text-transform:uppercase; letter-spacing:.13em; font-size:.76rem; font-weight:700; }
 .hero-pro { min-height:510px; display:block; width:100%; max-width:none; }
-.hero-pro::before { background-image:url('/images/elephant.jpg'); animation:none; }
+.hero-pro::before { background-image:url('/images/home.jpg'); animation:none; }
 .hero-pro::after { background:linear-gradient(90deg,rgba(8,35,29,.88),rgba(8,35,29,.35)); }
 .hero-pro .hero-inner { width:min(1120px,calc(100% - 48px)); padding:90px 0 100px; margin:auto; }
 .hero-pro .hero-title { max-width:780px; font-family:Georgia,serif; font-weight:500; font-size:clamp(2.5rem,5vw,4.2rem); line-height:1.1; text-shadow:none; }
