@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.srilankatravelers.com/</loc>
-  </url>
-  <url>
-    <loc>https://www.srilankatravelers.com/booking.html</loc>
-  </url>
-  <url>
-    <loc>https://www.srilankatravelers.com/contact.html</loc>
-  </url>
-  <url>
-    <loc>https://www.srilankatravelers.com/live-updates.html</loc>
-  </url>
+  <url><loc>https://www.srilankatravelers.com/</loc></url>
+  <url><loc>https://www.srilankatravelers.com/destinations.html</loc></url>
+  <url><loc>https://www.srilankatravelers.com/experiences.html</loc></url>
+  <url><loc>https://www.srilankatravelers.com/itineraries.html</loc></url>
+  <url><loc>https://www.srilankatravelers.com/culture.html</loc></url>
+  <url><loc>https://www.srilankatravelers.com/food.html</loc></url>
+  <url><loc>https://www.srilankatravelers.com/practical.html</loc></url>
+  <url><loc>https://www.srilankatravelers.com/sigiriya.html</loc></url>
+  <url><loc>https://www.srilankatravelers.com/ella.html</loc></url>
+  <url><loc>https://www.srilankatravelers.com/galle.html</loc></url>
+  <url><loc>https://www.srilankatravelers.com/kandy.html</loc></url>
+  <url><loc>https://www.srilankatravelers.com/yala.html</loc></url>
+  <url><loc>https://www.srilankatravelers.com/booking.html</loc></url>
+  <url><loc>https://www.srilankatravelers.com/contact.html</loc></url>
+  <url><loc>https://www.srilankatravelers.com/live-updates.html</loc></url>
 </urlset>
