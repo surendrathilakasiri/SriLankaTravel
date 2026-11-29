@@ -1,0 +1,37 @@
+/* A compact browsing page, with the places taking the lead. */
+.destinations-page { background:#fff; color:#173e48; }
+.destinations-page .destination-browser { max-width:1280px; padding:32px 32px 24px; }
+.destination-breadcrumb { display:flex; gap:10px; align-items:center; font-size:.875rem; color:#526970; margin-bottom:22px; }
+.destination-breadcrumb a { color:#08716c; text-underline-offset:4px; padding-block:5px; }
+.destination-intro h1 { font:600 clamp(2rem,4vw,3rem)/1.15 var(--font-body); letter-spacing:-.04em; color:#173e48; margin:0 0 16px; }
+.destination-intro > p { max-width:740px; font-size:1.0625rem; line-height:1.7; margin:0; color:#526970; }
+.destinations-page .destination-filters { padding:26px 0 20px; margin:0 0 30px; border:0; border-bottom:1px solid #d4e3df; border-radius:0; background:none; box-shadow:none; }
+.destinations-page .destination-filters > label { font:600 .875rem/1.5 var(--font-body); color:#173e48; margin:0 0 8px; }
+.destinations-page .destination-search { max-width:680px; }
+.destinations-page .destination-search input { background:#f7faf9; border-color:#c9ddd6; font-size:1rem; }
+.destinations-page .destination-search button { font-size:.875rem; color:#466269; border:0; text-decoration:underline; text-underline-offset:4px; padding-inline:12px; }
+.destinations-page .filter-chips { margin-top:18px; }
+.destinations-page .filter-chips button { font-size:.9375rem; padding:9px 17px; border-color:#d4e3df; background:#fff; color:#385b61; }
+.destinations-page .filter-chips button[aria-pressed="true"] { color:white; background:#087f79; border-color:#087f79; }
+.destinations-page .destination-count { font-size:.875rem; margin:16px 0 0; color:#526970; }
+.destination-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px 32px; }
+.destinations-page .dest-card { display:flex; flex-direction:column; border-radius:0; background:transparent; box-shadow:none; overflow:visible; border-bottom:1px solid #dce9e4; padding-bottom:28px; min-width:0; scroll-margin-top:110px; }
+.destinations-page .dest-card .dest-card-image { order:0; border-radius:16px; aspect-ratio:1.8; width:100%; }
+.destinations-page .dest-card-image img { display:block; }
+.destinations-page #yala .dest-card-image img { object-position:75% center; }
+.destinations-page .dest-card .dest-card-content { order:1; padding:22px 0 0; flex:1; justify-content:flex-start; }
+.destinations-page .dest-card-tag { background:none; border-radius:0; padding:0; color:#08716c; font-size:.75rem; letter-spacing:.07em; text-transform:uppercase; margin-bottom:8px; }
+.destinations-page .dest-card-title { font:600 1.7rem/1.2 var(--font-body); letter-spacing:-.025em; color:#173e48; margin-bottom:12px; }
+.destinations-page .dest-card-text { font-size:1rem; line-height:1.75; color:#526970; margin:0; }
+.destinations-page .dest-card-content .guide-link { margin-top:auto; padding-top:18px; color:#08716c; text-underline-offset:5px; font-size:1rem; font-weight:600; }
+.destination-source-note { font-size:.875rem; line-height:1.75; color:#526970; margin:28px 0 0; max-width:920px; }
+.destination-source-note a { color:#08716c; text-underline-offset:4px; }
+.destinations-page .booking-invitation { background:#edf6f2; border:0; margin-top:30px; }.destinations-page .booking-invitation .primary-link { background:#087f79; border-radius:999px; }
+@media(max-width:650px) {
+ .destinations-page .destination-browser { padding:22px 20px; }.destination-breadcrumb { margin-bottom:16px; }
+ .destination-intro > p { font-size:1rem; }.destinations-page .destination-filters { padding-top:22px; margin-bottom:24px; }
+ .destinations-page .destination-search { flex-wrap:wrap; gap:8px; }.destinations-page .destination-search input { flex-basis:100%; }.destinations-page .destination-search button { padding:8px 0; }
+ .destinations-page .filter-chips { gap:8px; margin-top:10px; }.destinations-page .filter-chips button { padding:9px 13px; font-size:.875rem; }
+ .destination-gallery { grid-template-columns:1fr; gap:28px; }.destinations-page .dest-card .dest-card-content { padding-top:18px; }
+ .destinations-page .dest-card .dest-card-image { aspect-ratio:1.6; }
+}
