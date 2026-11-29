@@ -1,0 +1,110 @@
+/* Travel Essentials: a readable guide with a clear path to a personal trip. */
+.essentials-page { background:#f7faf9; color:#173e48; }
+.essentials-main { --essentials-teal:#087f79; --essentials-muted:#50676d; }
+.essentials-main a { text-underline-offset:4px; }
+.essentials-main section { scroll-margin-top:115px; }
+.essentials-main .essentials-kicker { margin:0 0 14px; color:#08756e; font-size:.75rem; font-weight:700; letter-spacing:.14em; line-height:1.6; }
+.essentials-hero { display:grid; grid-template-columns:1.12fr 1fr; align-items:center; gap:56px; max-width:1280px; margin:0 auto; padding:56px 32px 64px; }
+.essentials-hero h1 { font-family:var(--font-body); font-size:clamp(2.7rem,4.4vw,4.5rem); line-height:1.06; letter-spacing:-.055em; font-weight:650; margin:0 0 26px; color:#113d47; }
+.essentials-hero h1 span { color:#087f79; }
+.essentials-hero-copy > p:not(.essentials-kicker) { font-size:1.125rem; line-height:1.8; color:#50676d; max-width:540px; margin:0 0 28px; }
+.essentials-actions { display:flex; align-items:center; flex-wrap:wrap; gap:16px 24px; }
+.essentials-main .essentials-button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:13px 24px; background:#087f79; color:#fff; border-radius:999px; font-size:1rem; font-weight:650; text-decoration:none; transition:background .2s; }
+.essentials-main .essentials-button:hover { background:#075e5a; }
+.essentials-text-link { color:#086e69; font-size:1rem; font-weight:650; padding:10px 0; }
+.essentials-hero-note { display:flex; align-items:center; gap:10px; margin-top:28px; font-size:.875rem; color:#50676d; }
+.essentials-hero-note span { display:grid; place-items:center; background:#d8f1e6; color:#076a58; border-radius:50%; width:24px; height:24px; flex-shrink:0; }
+.essentials-hero-image { position:relative; margin:0; height:470px; border-radius:26px 26px 90px 26px; overflow:hidden; background:#0c454b; }
+.essentials-hero-image img { width:100%; height:100%; object-fit:cover; object-position:45% center; display:block; }
+.essentials-hero-image::after { content:""; position:absolute; inset:40% 0 0; background:linear-gradient(transparent,#062d37d9); }
+.essentials-hero-image figcaption { position:absolute; left:28px; right:28px; bottom:34px; z-index:1; color:#fff; }
+.essentials-hero-image figcaption span { display:block; font-size:.75rem; letter-spacing:.12em; margin-bottom:10px; color:#ccf4e9; }
+.essentials-hero-image figcaption strong { font-size:1.5rem; line-height:1.3; letter-spacing:-.02em; }
+.essentials-layout { display:grid; grid-template-columns:220px minmax(0,1fr); gap:64px; max-width:1280px; margin:0 auto; padding:0 32px 48px; align-items:start; }
+.essentials-sidebar { position:sticky; top:116px; }
+.essentials-sidebar nav { display:flex; flex-direction:column; align-items:stretch; border-bottom:1px solid #d4e3df; padding-bottom:24px; }
+.essentials-sidebar nav a { display:block; text-decoration:none; color:#355860; font-size:.9375rem; padding:11px 12px; border-left:2px solid #d4e3df; }
+.essentials-sidebar nav a:hover,.essentials-sidebar nav a:focus-visible { background:#e4f3ed; color:#086e69; border-left-color:#087f79; }
+.essentials-sidebar-help { margin-top:26px; padding:22px; border-radius:18px; background:#e1f2ec; }
+.essentials-sidebar-help h2 { font-size:1.3rem; font-family:var(--font-body); margin:0 0 12px; letter-spacing:-.025em; line-height:1.25; }
+.essentials-sidebar-help p { font-size:.9375rem; color:#50676d; line-height:1.7; margin:0 0 16px; }
+.essentials-sidebar-help a { color:#086b65; font-weight:650; font-size:.9375rem; }
+.essentials-content { min-width:0; }
+.essentials-section { padding:0 0 48px; margin:0 0 44px; border-bottom:1px solid #d4e3df; }
+.essentials-section-heading { margin-bottom:25px; }
+.essentials-section-heading h2 { font-family:var(--font-body); font-size:clamp(1.7rem,2.6vw,2.2rem); line-height:1.18; letter-spacing:-.04em; margin:0 0 14px; font-weight:650; color:#173e48; }
+.essentials-section-heading > p:last-child:not(.essentials-kicker) { color:#50676d; margin:0; font-size:1rem; line-height:1.75; }
+.essentials-content h3 { font-family:var(--font-body); font-size:1.2rem; letter-spacing:-.02em; line-height:1.35; margin:10px 0 14px; color:#173e48; }
+.essentials-content p { font-size:1rem; line-height:1.75; }
+.essentials-content a:not(.essentials-button) { color:#086e69; }
+.essentials-tag { display:inline-block; font-size:.75rem; letter-spacing:.1em; font-weight:700; color:#08756e; }
+.essentials-visa-panel { display:grid; grid-template-columns:1.05fr 1fr; gap:28px; padding:28px; background:#fff; border:1px solid #d4e3df; border-radius:20px; }
+.essentials-visa-panel > div:first-child > p { color:#50676d; margin-bottom:24px; }
+.essentials-visa-panel h3 { font-size:1.45rem; }
+.essentials-visa-notes { padding:24px; border-radius:14px; background:#edf7f2; }
+.essentials-visa-notes h4 { margin:0 0 16px; font-size:1rem; }
+.essentials-visa-notes p { font-size:.9375rem; margin:0 0 16px; color:#426269; }
+.essentials-visa-notes p:last-child { margin:0; }
+.essentials-visa-notes strong { display:block; color:#173e48; }
+.essentials-content .essentials-source { font-size:.875rem; line-height:1.75; color:#50676d; margin:18px 0 0; }
+.essentials-money-grid { display:grid; grid-template-columns:1fr 1.1fr; gap:36px; }
+.essentials-money-grid article:first-child { background:#e4f3ed; padding:28px; border-radius:18px; }
+.essentials-money-grid p { color:#50676d; margin:0 0 20px; }.essentials-money-grid p:last-child { margin-bottom:0; }
+.essentials-currency { font-weight:700; font-size:2.8rem; line-height:1.3; letter-spacing:-.04em; color:#087f79; }
+.essentials-transport-list article { display:grid; grid-template-columns:190px 1fr; gap:26px; padding:24px 0; border-top:1px solid #d4e3df; }
+.essentials-transport-list h3 { margin:6px 0 0; }.essentials-transport-list p { margin:0 0 10px; color:#50676d; }.essentials-transport-list a { font-size:.9375rem; font-weight:600; }
+.essentials-budget-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.essentials-budget-grid article { padding:24px 20px; border:1px solid #d4e3df; background:#fff; border-radius:18px; }
+.essentials-budget-grid .essentials-tag { font-size:.75rem; margin:0; line-height:1.5; }
+.essentials-budget-grid .essentials-price { font-size:2.1rem; line-height:1.2; font-weight:650; margin:22px 0; letter-spacing:-.04em; }
+.essentials-price span { display:block; font-size:.8125rem; font-weight:400; letter-spacing:0; margin-top:10px; }
+.essentials-budget-grid article > p:last-child { font-size:.9375rem; color:#50676d; margin:0; }
+.essentials-budget-grid .essentials-budget-featured { background:#103e48; border-color:#103e48; }
+.essentials-budget-featured h3,.essentials-budget-featured .essentials-price { color:#fff; }
+.essentials-budget-grid .essentials-budget-featured > p:last-child { color:#d0e4e6; }
+.essentials-budget-featured .essentials-tag { color:#8ce0ca; }
+#prices > .essentials-text-link { display:inline-block; margin-top:12px; }
+.essentials-seasons { display:grid; gap:0; }
+.essentials-seasons article { display:grid; grid-template-columns:180px 1fr; gap:4px 24px; padding:20px 0; border-top:1px solid #d4e3df; }
+.essentials-seasons span { grid-row:span 2; font-size:.875rem; color:#086e69; font-weight:650; padding-top:3px; }
+.essentials-seasons h3 { margin:0; }.essentials-seasons p { margin:0; color:#50676d; }
+.essentials-resources { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.essentials-resources a { display:block; border:1px solid #d4e3df; border-radius:14px; padding:20px; background:#fff; text-decoration:none; transition:background .2s,border-color .2s; }
+.essentials-resources a:hover { background:#e4f3ed; border-color:#087f79; }
+.essentials-resources strong { display:block; font-size:1rem; font-weight:650; }.essentials-resources span { display:block; margin-top:5px; font-size:.875rem; color:#50676d; }
+.essentials-faq details { border-top:1px solid #d4e3df; padding:18px 0; }
+.essentials-faq summary { cursor:pointer; font-weight:600; font-size:1.0625rem; padding-right:12px; }
+.essentials-faq summary::marker { color:#087f79; }
+.essentials-faq details p { color:#50676d; margin:16px 0 0; }
+.essentials-ready { padding:36px; border-radius:22px; background:#e0f2ea; }
+.essentials-ready h2 { margin:0 0 18px; font-family:var(--font-body); font-size:clamp(1.8rem,3vw,2.6rem); letter-spacing:-.04em; line-height:1.15; color:#173e48; }
+.essentials-ready > p:not(.essentials-kicker) { color:#50676d; margin:0 0 24px; }
+.essentials-ready .essentials-button { background:#103e48; }
+.essentials-ready .essentials-button:hover { background:#087f79; }
+@media(max-width:1100px) {
+ .essentials-hero { gap:32px; }.essentials-hero-image { height:430px; }
+ .essentials-layout { grid-template-columns:190px minmax(0,1fr); gap:32px; }
+ .essentials-visa-panel { grid-template-columns:1fr; }.essentials-budget-grid { grid-template-columns:1fr; }
+ .essentials-budget-grid article { display:grid; grid-template-columns:1fr 1fr; column-gap:24px; }.essentials-budget-grid .essentials-price { grid-column:2; grid-row:1 / 4; align-self:center; margin:0; }
+ .essentials-budget-grid article > p:last-child { grid-column:1 / -1; }
+}
+@media(max-width:800px) {
+ .essentials-hero { grid-template-columns:1fr; padding:36px 22px; }.essentials-hero-copy { max-width:620px; }
+ .essentials-hero-image { height:320px; border-radius:20px 20px 64px 20px; }
+ .essentials-layout { grid-template-columns:1fr; padding:0 22px 24px; gap:36px; }
+ .essentials-sidebar { position:static; }.essentials-sidebar nav { display:flex; flex-direction:row; flex-wrap:wrap; gap:8px; padding-bottom:24px; }
+ .essentials-sidebar nav .essentials-kicker { flex-basis:100%; margin-bottom:4px; }.essentials-sidebar nav a { border:1px solid #cce2da; border-radius:999px; background:#fff; padding:10px 15px; }
+ .essentials-sidebar-help { display:none; }.essentials-section { padding:0 0 32px; margin-bottom:32px; }
+ .essentials-main section { max-width:none; width:auto; margin-left:0; margin-right:0; }
+}
+@media(max-width:520px) {
+ .essentials-hero h1 { font-size:2.75rem; }.essentials-hero-copy > p:not(.essentials-kicker) { font-size:1rem; }
+ .essentials-hero-note { align-items:flex-start; }.essentials-hero-image { height:280px; }
+ .essentials-hero-image figcaption { left:22px; bottom:26px; }.essentials-hero-image figcaption strong { font-size:1.25rem; }
+ .essentials-visa-panel { padding:22px; gap:22px; }.essentials-visa-notes { padding:20px; }
+ .essentials-money-grid,.essentials-resources { grid-template-columns:1fr; gap:22px; }
+ .essentials-transport-list article { grid-template-columns:1fr; gap:14px; }
+ .essentials-seasons article { grid-template-columns:1fr; gap:8px; }.essentials-seasons span { grid-row:auto; }
+ .essentials-ready { padding:28px 22px; }.essentials-budget-grid .essentials-price { font-size:1.8rem; }
+ .essentials-actions { align-items:flex-start; flex-direction:column; gap:8px; }
+}
