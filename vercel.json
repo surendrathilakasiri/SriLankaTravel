@@ -36,6 +36,17 @@
   ],
   "redirects": [
     {
+      "source": "/index.html",
+      "destination": "https://www.srilankatravelers.com/",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.srilankatravelers.com"
+        }
+      ]
+    },
+    {
       "source": "/:path*",
       "has": [
         {

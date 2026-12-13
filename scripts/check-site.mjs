@@ -16,7 +16,8 @@ for(const file of files) {
     if(/^(https?:|mailto:|tel:|data:|\$\{)/.test(ref) || ref.includes('${')) continue;
     const [withoutQuery] = ref.split('?');
     const [relative, anchor] = withoutQuery.split('#');
-    const destination=relative ? path.resolve(root,relative.replace(/^\//,'')) : file;
+    let destination=relative ? path.resolve(root,relative.replace(/^\//,'')) : file;
+    if (destination === root) destination = path.join(root, 'index.html');
     if(!destination.startsWith(root+path.sep) && destination!==root) throw new Error(`Escaping link: ${ref}`);
     try { await stat(destination); } catch { throw new Error(`Broken local link ${path.basename(file)} -> ${ref}`); }
     if(anchor && destination.endsWith('.html')) {
@@ -27,3 +28,20 @@ for(const file of files) {
   count++;
 }
 console.log(`Checked ${count} pages: local links, anchors, script syntax and public-file boundaries.`);
+
+const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
+const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+if (!urls.length || new Set(urls).size !== urls.length) throw new Error('Invalid sitemap');
+for (const url of urls) {
+  const u = new URL(url);
+  if (u.origin !== 'https://www.srilankatravelers.com' || u.search || u.hash || u.pathname === '/index.html') throw new Error('Invalid sitemap URL: ' + url);
+  const file = path.join(root, u.pathname === '/' ? 'index.html' : u.pathname.slice(1));
+  const html = await readFile(file, 'utf8');
+  const tags = [...html.matchAll(/<link\s+[^>]*rel=["']canonical["'][^>]*>/gi)];
+  if (tags.length !== 1 || !tags[0][0].includes('href="' + url + '"')) throw new Error('Canonical mismatch: ' + url);
+  if ((html.match(/src="\/assets\/js\/analytics\.js"/g) || []).length !== 1 || /googletagmanager\.com\/gtag\/js|G-NHQC90HBT6/.test(html)) throw new Error('Missing or duplicate analytics loader: ' + url);
+  if (/\bhref=["']\/?index\.html(?=["'#?])/i.test(html)) throw new Error('Noncanonical homepage link: ' + url);
+  if (/<meta[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)) throw new Error('Sitemap page has noindex: ' + url);
+}
+new vm.Script(await readFile(path.join(root, 'assets/js/analytics.js'), 'utf8'), {filename:'analytics.js'});
+console.log('SEO checks passed for ' + urls.length + ' sitemap pages.');
