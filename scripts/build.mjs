@@ -8,6 +8,17 @@ const output = path.join(root, 'dist');
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 const copied = new Set();
+const canonicalOrigin = 'https://www.srilankatravelers.com';
+const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+if (!sitemapUrls.length || new Set(sitemapUrls).size !== sitemapUrls.length) throw new Error('Missing or duplicate sitemap URLs');
+const analyticsPages = new Set(sitemapUrls.map(url => {
+  const parsed = new URL(url);
+  if (parsed.origin !== canonicalOrigin || parsed.search || parsed.hash) throw new Error('Non-canonical sitemap URL: ' + url);
+  const file = parsed.pathname === '/' ? 'index.html' : parsed.pathname.slice(1);
+  if (!pages.includes(file) || !file.endsWith('.html') || parsed.pathname === '/index.html') throw new Error('Invalid sitemap page: ' + url);
+  return file;
+}));
 async function publish(file) {
   if (copied.has(file)) return;
   const allowed = pages.includes(file) || file === 'favicon.ico' || file === 'sitemap.xml' || file === 'robots.txt' || /^(assets|images)\/[\w./ -]+\.(css|js|jpe?g|png|webp|avif|svg|gif|woff2?)$/i.test(file);
@@ -17,14 +28,31 @@ async function publish(file) {
   copied.add(file);
   await mkdir(path.dirname(path.join(output,file)), { recursive: true });
   await copyFile(source,path.join(output,file));
-  // Add self-referencing canonical URLs to public HTML pages missing one.
-  // Avoid adding indexable canonicals to personal/admin utility pages.
-  if (file.endsWith('.html') && !/^(admin-|my-trips|submit-update)/.test(file)) {
-    const html = await readFile(source, 'utf8');
-    if (!/<link\s+[^>]*rel=["']canonical["']/i.test(html)) {
-      const url = file === 'index.html' ? 'https://www.srilankatravelers.com/' : 'https://www.srilankatravelers.com/' + file;
-      await writeFile(path.join(output,file), html.replace(/<\/head>/i, '  <link rel="canonical" href="' + url + '">\n</head>'));
+  if (file.endsWith('.html')) {
+    let html = await readFile(source, 'utf8');
+    // Prefer the root URL in navigation, preserving queries and fragment identifiers.
+    html = html.replace(/(\bhref=["'])\/?index\.html(?=["'#?])/gi, '$1/');
+    if (!/^(admin-|my-trips|submit-update)/.test(file)) {
+      const expected = canonicalOrigin + (file === 'index.html' ? '/' : '/' + file);
+      const canonicals = [...html.matchAll(/<link\s+[^>]*rel=["']canonical["'][^>]*>/gi)];
+      if (!canonicals.length) {
+        html = html.replace(/<\/head>/i, '  <link rel="canonical" href="' + expected + '">\n</head>');
+      } else if (analyticsPages.has(file) && (canonicals.length !== 1 || !canonicals[0][0].includes('href="' + expected + '"'))) {
+        throw new Error('Unexpected canonical for ' + file);
+      }
     }
+    if (analyticsPages.has(file) || file === 'privacy.html') {
+      // Remove the existing unconditional homepage tag; one consent-aware loader per page.
+      if (file === 'index.html') {
+        const legacy = /<!-- Google tag \(gtag\.js\) -->\s*<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-NHQC90HBT6"><\/script>\s*<script>[\s\S]*?gtag\('config', 'G-NHQC90HBT6'\);\s*<\/script>/;
+        if (!legacy.test(html)) throw new Error('Legacy GA4 block changed; review before deploying');
+        html = html.replace(legacy, '');
+      }
+      if (/G-NHQC90HBT6|googletagmanager\.com\/gtag\/js|assets\/js\/analytics\.js/i.test(html)) throw new Error('Duplicate or unmanaged analytics tag: ' + file);
+      html = html.replace(/<\/head>/i, '  <script src="/assets/js/analytics.js" defer></script>\n</head>');
+      if (!html.includes('src="/assets/js/analytics.js"')) throw new Error('Analytics insertion failed: ' + file);
+    }
+    await writeFile(path.join(output, file), html);
   }
   if (!/\.(html|css|js)$/.test(file)) return;
   const text = await readFile(source,'utf8');
@@ -32,6 +60,7 @@ async function publish(file) {
   for (const ref of refs) await publish(ref);
 }
 for (const page of pages) await publish(page);
+await publish('assets/js/analytics.js');
 await publish('favicon.ico');
 await publish('sitemap.xml');
 await publish('robots.txt');
